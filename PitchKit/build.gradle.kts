@@ -29,6 +29,10 @@ android {
             withSourcesJar()
         }
     }
+    // PitchKit/build.gradle.kts
+    kotlin {
+        explicitApi()   // compile error on every public declaration without `public`/`internal`
+    }
 }
 
 dependencies {
