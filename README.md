@@ -200,7 +200,15 @@ By default, the tuner is configured for a standard 6-string guitar. Pass a
 different `InstrumentProfile` to tune another instrument:
 
 ```kotlin
-// Step 3: show flats instead of sharps (Bb instead of A#)
+// Built-in presets: InstrumentProfile.Guitar (default), .Ukulele, .Bass
+PitchKitListener(profile = InstrumentProfile.Ukulele) { result ->
+    //...your code here
+}
+```
+
+To show flats instead of sharps (`Bb` instead of `A#`), enable `useFlats`:
+
+```kotlin
 PitchKitListener(profile = InstrumentProfile.Guitar.copy(useFlats = true)) { result ->
   //...your code here
 }
