@@ -210,7 +210,7 @@ To show flats instead of sharps (`Bb` instead of `A#`), enable `useFlats`:
 
 ```kotlin
 PitchKitListener(profile = InstrumentProfile.Guitar.copy(useFlats = true)) { result ->
-   //...your code here
+    //...your code here
 }
 ```
 
