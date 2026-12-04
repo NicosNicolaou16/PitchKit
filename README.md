@@ -200,9 +200,9 @@ By default, the tuner is configured for a standard 6-string guitar. Pass a
 different `InstrumentProfile` to tune another instrument:
 
 ```kotlin
-// Built-in presets: InstrumentProfile.Guitar (default), .Ukulele, .Bass
-PitchKitListener(profile = InstrumentProfile.Ukulele) { result ->
-    //...your code here
+// Step 3: show flats instead of sharps (Bb instead of A#)
+PitchKitListener(profile = InstrumentProfile.Guitar.copy(useFlats = true)) { result ->
+  //...your code here
 }
 ```
 
