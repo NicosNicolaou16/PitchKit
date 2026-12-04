@@ -104,7 +104,7 @@ allprojects {
 ### Kotlin DSL
 
 ```kotlin
-implementation("com.github.NicosNicolaou16:PitchKit:1.0.2")
+implementation("com.github.NicosNicolaou16:PitchKit:1.0.3")
 ```
 
 ```kotlin
