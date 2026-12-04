@@ -25,7 +25,7 @@ with a robust set of features:
 
 - **🎸 Note Detection**: Detect individual notes (E, A, D, G, B, …) with the
   YIN pitch-detection algorithm for accurate, octave-error-resistant results.
-- **🎶 Chord Detection**: Recognize chords such as `Am`, `Bb`, `C`, `D`, `E`,
+- **🎶 Chord Detection**: Recognize chords such as `Am`, `A#`, `C`, `D`, `E`,
   `Em`, `Em7`, `Am7`, and `Asus2` using chroma + template matching.
 - **🎚️ Tuning in Cents**: Every detected note reports how flat/sharp it is, ready
   to drive a tuner needle.
