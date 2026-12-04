@@ -122,7 +122,7 @@ dependencyResolutionManagement {
 ```toml
 [versions]
 # other versions here...
-pitchKit = "1.0.2"
+pitchKit = "1.0.3"
  
 [libraries]
 # other libraries here...
