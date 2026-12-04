@@ -5,7 +5,7 @@ package com.nicos.pitchkit.tuner.models
  * hardcode for guitar lives here, so supporting a new instrument means adding a
  * preset below — not editing the detectors.
  */
-data class InstrumentProfile(
+public data class InstrumentProfile(
     // Human-readable label, e.g. "Guitar". Useful for UI and logging.
     val name: String,
     // Lowest frequency (Hz) analysis considers; below this is rumble/noise for
@@ -33,15 +33,15 @@ data class InstrumentProfile(
      * @param name      the note, e.g. "E2" (low E) or "A4".
      * @param frequency that note's frequency in Hz, e.g. 82.41 for low E.
      */
-    data class OpenString(val name: String, val frequency: Double)
+    public data class OpenString(val name: String, val frequency: Double)
 
-    companion object {
+    public companion object {
         /**
          * Standard 6-string guitar, E-standard tuning. Lowest open string is E2
          * (~82 Hz), so the window starts just below it. These mirror the values
          * your original guitar-only code used.
          */
-        val Guitar = InstrumentProfile(
+        public val Guitar: InstrumentProfile = InstrumentProfile(
             name = "Guitar",
             minFreq = 70.0,        // just below low E (82 Hz)
             maxFreq = 5000.0,
@@ -63,7 +63,7 @@ data class InstrumentProfile(
          * guitar (lowest note ~C4, 262 Hz), so every boundary shifts UP — using
          * the guitar's 70 Hz floor here would let low noise pollute the chroma.
          */
-        val Ukulele = InstrumentProfile(
+        public val Ukulele: InstrumentProfile = InstrumentProfile(
             name = "Ukulele",
             minFreq = 240.0,       // just below C4 (262 Hz)
             maxFreq = 6000.0,
@@ -83,7 +83,7 @@ data class InstrumentProfile(
          * open string is E1 (~41 Hz), so every boundary shifts DOWN. Bass energy
          * concentrates low, so maxFreq can stay modest.
          */
-        val Bass = InstrumentProfile(
+        public val Bass: InstrumentProfile = InstrumentProfile(
             name = "Bass",
             minFreq = 35.0,        // just below low E1 (41 Hz)
             maxFreq = 3000.0,
