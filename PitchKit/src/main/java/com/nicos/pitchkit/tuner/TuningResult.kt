@@ -24,5 +24,5 @@ sealed class TuningResult {
     data class Chord(val name: String) : TuningResult()
 
     /** No sound / below the detection threshold. */
-    object Silence : TuningResult()
+    data object Silence : TuningResult()
 }
