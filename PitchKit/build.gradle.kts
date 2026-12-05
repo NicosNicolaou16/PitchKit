@@ -7,7 +7,9 @@ plugins {
 android {
     namespace = "com.nicos.pitchkit"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
     buildToolsVersion = "37.0.0"
 

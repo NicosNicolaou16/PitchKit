@@ -65,11 +65,12 @@ with a robust set of features:
 
 - **JDK Version**: `17`
 - **Target SDK**: `37`
+- **Compile SDK**: `37.1`
+- **Build Tool Version**: `37`
 - **Minimum SDK**: `28`
 - **Kotlin Version**: `2.5.0`
 - **AGP Version**: `9.5.3`
 - **Gradle Version**: `9.9.3`
-- **Build Tool Version**: `37`
 
 ---
 
