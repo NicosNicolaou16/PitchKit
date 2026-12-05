@@ -25,7 +25,7 @@ with a robust set of features:
 
 - **🎸 Note Detection**: Detect individual notes (E, A, D, G, B, …) with the
   YIN pitch-detection algorithm for accurate, octave-error-resistant results.
-- **🎶 Chord Detection**: Recognize chords such as `Am`, `Bb`, `C`, `D`, `E`,
+- **🎶 Chord Detection**: Recognize chords such as `Am`, `A#`, `C`, `D`, `E`,
   `Em`, `Em7`, `Am7`, and `Asus2` using chroma + template matching.
 - **🎚️ Tuning in Cents**: Every detected note reports how flat/sharp it is, ready
   to drive a tuner needle.
@@ -66,9 +66,9 @@ with a robust set of features:
 - **JDK Version**: `17`
 - **Target SDK**: `37`
 - **Minimum SDK**: `28`
-- **Kotlin Version**: `2.4.21`
-- **AGP Version**: `9.4.1`
-- **Gradle Version**: `9.8.1`
+- **Kotlin Version**: `2.5.0`
+- **AGP Version**: `9.5.3`
+- **Gradle Version**: `9.9.3`
 - **Build Tool Version**: `37`
 
 ---
@@ -90,7 +90,7 @@ THE BETA RELEASES MAY CONTAIN MAJOR OR MINOR CHANGES.
 ### Groovy
 
 ```groovy
-implementation 'com.github.NicosNicolaou16:PitchKit:1.0.2'
+implementation 'com.github.NicosNicolaou16:PitchKit:1.0.3'
 ```
 
 ```groovy
@@ -104,7 +104,7 @@ allprojects {
 ### Kotlin DSL
 
 ```kotlin
-implementation("com.github.NicosNicolaou16:PitchKit:1.0.2")
+implementation("com.github.NicosNicolaou16:PitchKit:1.0.3")
 ```
 
 ```kotlin
@@ -122,7 +122,7 @@ dependencyResolutionManagement {
 ```toml
 [versions]
 # other versions here...
-pitchKit = "1.0.2"
+pitchKit = "1.0.3"
  
 [libraries]
 # other libraries here...
@@ -202,6 +202,14 @@ different `InstrumentProfile` to tune another instrument:
 ```kotlin
 // Built-in presets: InstrumentProfile.Guitar (default), .Ukulele, .Bass
 PitchKitListener(profile = InstrumentProfile.Ukulele) { result ->
+    //...your code here
+}
+```
+
+To show flats instead of sharps (`Bb` instead of `A#`), enable `useFlats`:
+
+```kotlin
+PitchKitListener(profile = InstrumentProfile.Guitar.copy(useFlats = true)) { result ->
     //...your code here
 }
 ```

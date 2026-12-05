@@ -9,6 +9,7 @@ android {
     compileSdk {
         version = release(37)
     }
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         minSdk = 28
@@ -28,6 +29,10 @@ android {
             withSourcesJar()
         }
     }
+}
+
+kotlin {
+    explicitApi()   // compile error on every public declaration without `public`/`internal`
 }
 
 dependencies {
@@ -56,7 +61,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.NicosNicolaou16"
             artifactId = "PitchKit"
-            version = "1.0.2"
+            version = "1.0.3"
             afterEvaluate {
                 from(components["release"])
             }

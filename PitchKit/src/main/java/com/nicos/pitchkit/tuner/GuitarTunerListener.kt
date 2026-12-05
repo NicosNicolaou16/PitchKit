@@ -19,7 +19,7 @@ import com.nicos.pitchkit.tuner.models.InstrumentProfile
     level = DeprecationLevel.WARNING,
 )
 @Composable
-fun GuitarTunerListener(
+public fun GuitarTunerListener(
     profile: InstrumentProfile = InstrumentProfile.Guitar,
     titleText: String = "Microphone needed",
     permanentlyDeniedText: String = "Microphone access is blocked. Please enable it in Settings.",

@@ -55,7 +55,7 @@ private const val TAG = "PitchKit"
  * [TuningResult.Chord], or [TuningResult.Silence]).
  */
 @Composable
-fun PitchKitListener(
+public fun PitchKitListener(
     profile: InstrumentProfile = InstrumentProfile.Guitar,
     titleText: String = "Microphone needed",
     permanentlyDeniedText: String = "Microphone access is blocked. Please enable it in Settings.",
