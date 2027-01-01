@@ -122,6 +122,8 @@ internal class TunerEngine(
     @VisibleForTesting
     internal fun smooth(r: TuningResult): TuningResult {
         val key = when (r) {
+            // Debounce on the name only: an octave change of the same note (E2 → E4)
+            // is shown immediately; cents/freq/octave refresh on every agreeing frame
             is TuningResult.Note -> r.name
             is TuningResult.Chord -> r.name
             TuningResult.Silence -> "~"
