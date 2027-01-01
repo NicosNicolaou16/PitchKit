@@ -61,7 +61,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.NicosNicolaou16"
             artifactId = "PitchKit"
-            version = "1.0.3"
+            version = "1.1.0"
             afterEvaluate {
                 from(components["release"])
             }
