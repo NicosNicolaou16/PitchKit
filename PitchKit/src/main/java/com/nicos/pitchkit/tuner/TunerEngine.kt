@@ -1,5 +1,6 @@
 package com.nicos.pitchkit.tuner
 
+import androidx.annotation.VisibleForTesting
 import com.nicos.pitchkit.tuner.models.InstrumentProfile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -114,7 +115,8 @@ internal class TunerEngine(
     fun stop() = capture.stop()
 
     /** Debounces output: only updates once one result dominates the recent window. */
-    private fun smooth(r: Result): Result {
+    @VisibleForTesting
+    internal fun smooth(r: Result): Result {
         val key = when (r) {
             is Result.Note -> r.name
             is Result.Chord -> r.name
