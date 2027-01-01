@@ -223,4 +223,13 @@ class DspTest {
         val n = TunerEngine(InstrumentProfile.Guitar.copy(useFlats = true)).noteFor(466.16f) as TuningResult.Note
         assertEquals("Bb4", n.nameWithOctave)
     }
+
+    @Test
+    fun smooth_sameNameOtherOctave_updatesImmediately() {    // debounce key = name only
+        val engine = TunerEngine()
+        val e4 = TuningResult.Note("E", 0.0, 329.6f, octave = 4, nameWithOctave = "E4")
+        engine.smooth(e); engine.smooth(e)                   // E2 is showing
+        val shown = engine.smooth(e4) as TuningResult.Note   // same name "E", other octave
+        assertEquals("E4", shown.nameWithOctave)             // updated right away, no 2-frame wait
+    }
 }
