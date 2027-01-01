@@ -1,6 +1,6 @@
 # Pitch Kit
 
-[![](https://jitpack.io/v/NicosNicolaou16/PitchKit.svg)](https://jitpack.io/#NicosNicolaou16/PitchKit)
+[![](https://jitpack.io/v/NicosNicolaou16/PitchKit.svg)](https://jitpack.io/#NicosNicolaou16/PitchKit) [![](https://img.shields.io/github/actions/workflow/status/NicosNicolaou16/PitchKit/unit-tests.yml?branch=main&label=unit%20tests&style=flat)](https://github.com/NicosNicolaou16/PitchKit/actions/workflows/unit-tests.yml)
 
 [![Linktree](https://img.shields.io/badge/linktree-1de9b6?style=for-the-badge&logo=linktree&logoColor=white)](https://linktr.ee/nicos_nicolaou)
 [![Static Badge](https://img.shields.io/badge/Site-blue?style=for-the-badge&label=Web)](https://nicosnicolaou16.github.io/)
@@ -70,7 +70,7 @@ with a robust set of features:
 - **Minimum SDK**: `28`
 - **Kotlin Version**: `2.5.0`
 - **AGP Version**: `9.5.3`
-- **Gradle Version**: `9.9.3`
+- **Gradle Version**: `9.9.4`
 
 ---
 
@@ -91,30 +91,30 @@ THE BETA RELEASES MAY CONTAIN MAJOR OR MINOR CHANGES.
 ### Groovy
 
 ```groovy
-implementation 'com.github.NicosNicolaou16:PitchKit:1.0.3'
+implementation 'com.github.NicosNicolaou16:PitchKit:1.1.0'
 ```
 
 ```groovy
 allprojects {
-    repositories {
-        maven { url "https://jitpack.io" }
-    }
+  repositories {
+    maven { url "https://jitpack.io" }
+  }
 }
 ```
 
 ### Kotlin DSL
 
 ```kotlin
-implementation("com.github.NicosNicolaou16:PitchKit:1.0.3")
+implementation("com.github.NicosNicolaou16:PitchKit:1.1.0")
 ```
 
 ```kotlin
 dependencyResolutionManagement {
+  //...
+  repositories {
     //...
-    repositories {
-        //...
-        maven { url = uri("https://jitpack.io") }
-    }
+    maven { url = uri("https://jitpack.io") }
+  }
 }
 ```
 
@@ -123,7 +123,7 @@ dependencyResolutionManagement {
 ```toml
 [versions]
 # other versions here...
-pitchKit = "1.0.3"
+pitchKit = "1.1.0"
  
 [libraries]
 # other libraries here...
@@ -136,11 +136,11 @@ implementation(libs.pitch.kit)
 
 ```kotlin
 dependencyResolutionManagement {
+  //...
+  repositories {
     //...
-    repositories {
-        //...
-        maven { url = uri("https://jitpack.io") }
-    }
+    maven { url = uri("https://jitpack.io") }
+  }
 }
 ```
  
@@ -158,17 +158,17 @@ composition.
 ```kotlin
 @Composable
 fun TunerScreen() {
-    var resultNote by remember { mutableStateOf("-") }
- 
-    PitchKitListener { result ->
-        resultNote = when (result) {
-            is TuningResult.Note -> result.name
-            is TuningResult.Chord -> result.name
-            TuningResult.Silence -> "-"
-        }
+  var resultNote by remember { mutableStateOf("-") }
+
+  PitchKitListener { result ->
+    resultNote = when (result) {
+      is TuningResult.Note -> result.name
+      is TuningResult.Chord -> result.name
+      TuningResult.Silence -> "-"
     }
- 
-    Text(text = resultNote)
+  }
+
+  Text(text = resultNote)
 }
 ```
 
@@ -179,19 +179,21 @@ the numeric data (frequency, cents) however you like:
 
 ```kotlin
 PitchKitListener { result ->
-    when (result) {
-        is TuningResult.Note -> {
-            // result.name  -> "E", "A#", ...
-            // result.freq  -> detected frequency in Hz
-            // result.cents -> deviation from perfect pitch (-50..+50)
-        }
-        is TuningResult.Chord -> {
-            // result.name  -> "Am", "Cmaj7", ...
-        }
-        TuningResult.Silence -> {
-            // no sound / below threshold
-        }
+  when (result) {
+    is TuningResult.Note -> {
+      // result.name           -> "E", "A#", ...
+      // result.octave         -> 2
+      // result.nameWithOctave -> "E2" (tells the low E string from the high one, E4)
+      // result.freq           -> detected frequency in Hz
+      // result.cents          -> deviation from perfect pitch (-50..+50)
     }
+    is TuningResult.Chord -> {
+      // result.name  -> "Am", "Cmaj7", ...
+    }
+    TuningResult.Silence -> {
+      // no sound / below threshold
+    }
+  }
 }
 ```
 
@@ -203,7 +205,7 @@ different `InstrumentProfile` to tune another instrument:
 ```kotlin
 // Built-in presets: InstrumentProfile.Guitar (default), .Ukulele, .Bass
 PitchKitListener(profile = InstrumentProfile.Ukulele) { result ->
-    //...your code here
+  //...your code here
 }
 ```
 
@@ -211,7 +213,7 @@ To show flats instead of sharps (`Bb` instead of `A#`), enable `useFlats`:
 
 ```kotlin
 PitchKitListener(profile = InstrumentProfile.Guitar.copy(useFlats = true)) { result ->
-    //...your code here
+  //...your code here
 }
 ```
 
@@ -219,23 +221,23 @@ You can also supply your own profile for custom tunings:
 
 ```kotlin
 val dropD = InstrumentProfile(
-    name = "Drop D",
-    minFreq = 60.0,
-    maxFreq = 5000.0,
-    bassCeiling = 400.0,
-    harmonicPivot = 200.0,
-    openStrings = listOf(
-        InstrumentProfile.OpenString("D2", 73.42),
-        InstrumentProfile.OpenString("A2", 110.00),
-        InstrumentProfile.OpenString("D3", 146.83),
-        InstrumentProfile.OpenString("G3", 196.00),
-        InstrumentProfile.OpenString("B3", 246.94),
-        InstrumentProfile.OpenString("E4", 329.63),
-    ),
+  name = "Drop D",
+  minFreq = 60.0,
+  maxFreq = 5000.0,
+  bassCeiling = 400.0,
+  harmonicPivot = 200.0,
+  openStrings = listOf(
+    InstrumentProfile.OpenString("D2", 73.42),
+    InstrumentProfile.OpenString("A2", 110.00),
+    InstrumentProfile.OpenString("D3", 146.83),
+    InstrumentProfile.OpenString("G3", 196.00),
+    InstrumentProfile.OpenString("B3", 246.94),
+    InstrumentProfile.OpenString("E4", 329.63),
+  ),
 )
- 
+
 PitchKitListener(profile = dropD) { result ->
-    //...your code here
+  //...your code here
 }
 ```
 
@@ -246,19 +248,19 @@ Use `onError` to react when the microphone can't be used.
 
 ```kotlin
 PitchKitListener(
-    titleText = "Microphone needed",
-    rationaleText = "This app needs microphone access to detect notes and chords.",
-    permanentlyDeniedText = "Microphone access is blocked. Please enable it in Settings.",
-    allowText = "Allow",
-    openSettingsText = "Open Settings",
-    dismissText = "Not now",
-    onError = { e ->
-        // Mic busy (another app recording), permission revoked, or AudioRecord failed.
-        // The listener has already sent TuningResult.Silence before calling this.
-    },
-    onResult = { result ->
-        //...your code here
-    }
+  titleText = "Microphone needed",
+  rationaleText = "This app needs microphone access to detect notes and chords.",
+  permanentlyDeniedText = "Microphone access is blocked. Please enable it in Settings.",
+  allowText = "Allow",
+  openSettingsText = "Open Settings",
+  dismissText = "Not now",
+  onError = { e ->
+    // Mic busy (another app recording), permission revoked, or AudioRecord failed.
+    // The listener has already sent TuningResult.Silence before calling this.
+  },
+  onResult = { result ->
+    //...your code here
+  }
 )
 ```
 
@@ -267,33 +269,33 @@ PitchKitListener(
 ```kotlin
 @Composable
 fun PitchKitDemo() {
-    var resultNote by remember { mutableStateOf("-") }
-    var resultFreq by remember { mutableDoubleStateOf(0.0) }
- 
-    // ==========================================
-    // 1. Start the tuner
-    // ==========================================
-    PitchKitListener(profile = InstrumentProfile.Guitar) { result ->
-        when (result) {
-            is TuningResult.Note -> resultFreq = result.freq.toDouble()
-            else -> resultFreq = 0.0 // clear freq on chord/silence
-        }
-        resultNote = when (result) {
-            is TuningResult.Note -> result.name
-            is TuningResult.Chord -> result.name
-            TuningResult.Silence -> "-"
-        }
+  var resultNote by remember { mutableStateOf("-") }
+  var resultFreq by remember { mutableDoubleStateOf(0.0) }
+
+  // ==========================================
+  // 1. Start the tuner
+  // ==========================================
+  PitchKitListener(profile = InstrumentProfile.Guitar) { result ->
+    when (result) {
+      is TuningResult.Note -> resultFreq = result.freq.toDouble()
+      else -> resultFreq = 0.0 // clear freq on chord/silence
     }
- 
-    // ==========================================
-    // 2. Render your UI
-    // ==========================================
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = resultNote)
-        if (resultFreq > 0) {
-            Text(text = "${"%.1f".format(resultFreq)} Hz")
-        }
+    resultNote = when (result) {
+      is TuningResult.Note -> result.name
+      is TuningResult.Chord -> result.name
+      TuningResult.Silence -> "-"
     }
+  }
+
+  // ==========================================
+  // 2. Render your UI
+  // ==========================================
+  Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Text(text = resultNote)
+    if (resultFreq > 0) {
+      Text(text = "${"%.1f".format(resultFreq)} Hz")
+    }
+  }
 }
 ```
  

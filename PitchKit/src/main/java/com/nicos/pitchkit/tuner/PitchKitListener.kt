@@ -27,7 +27,6 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nicos.pitchkit.BuildConfig
 import com.nicos.pitchkit.tuner.extensions.findActivity
-import com.nicos.pitchkit.tuner.extensions.toPublic
 import com.nicos.pitchkit.tuner.models.InstrumentProfile
 import kotlinx.coroutines.flow.catch
 
@@ -131,15 +130,15 @@ public fun PitchKitListener(
                     currentOnError(e)
                 }
                 .collect { result ->
-                    currentOnResult(result.toPublic())
+                    currentOnResult(result)                 // already a TuningResult
                     if (BuildConfig.DEBUG) {
                         // For internal/debug purpose
                         val finalResult = when (result) {
-                            is TunerEngine.Result.Note ->
-                                "${result.name} ${result.freq} (${"%.0f".format(result.cents)}¢)"
+                            is TuningResult.Note ->
+                                "${result.nameWithOctave} ${result.freq} (${"%.0f".format(result.cents)}¢)"
 
-                            is TunerEngine.Result.Chord -> result.name
-                            TunerEngine.Result.Silence -> "—"
+                            is TuningResult.Chord -> result.name
+                            TuningResult.Silence -> "—"
                         }
                         Log.d(TAG, finalResult)
                     }

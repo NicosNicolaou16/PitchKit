@@ -18,3 +18,10 @@ PitchKitListener(profile = InstrumentProfile.Guitar) { result -> ... }
 ```
 
 **New:** optional `onError: (Throwable) -> Unit`, called if the microphone can't be used.
+
+### 1.0.x → 1.1.0
+
+No code changes needed.
+
+**New:** `TuningResult.Note` has `octave` (`2`) and `nameWithOctave` (`"E2"`).
+`GuitarTunerListener` is still deprecated and will be removed in a future version.
