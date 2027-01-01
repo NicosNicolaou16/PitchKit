@@ -1,6 +1,6 @@
 # Pitch Kit
 
-[![](https://jitpack.io/v/NicosNicolaou16/PitchKit.svg)](https://jitpack.io/#NicosNicolaou16/PitchKit) [![Unit Tests](https://img.shields.io/github/actions/workflow/status/NicosNicolaou16/PitchKit/unit-tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Tests)](https://github.com/NicosNicolaou16/PitchKit/actions/workflows/unit-tests.yml)
+[![](https://jitpack.io/v/NicosNicolaou16/PitchKit.svg)](https://jitpack.io/#NicosNicolaou16/PitchKit) [![](https://img.shields.io/github/actions/workflow/status/NicosNicolaou16/PitchKit/unit-tests.yml?branch=main&label=unit%20tests&style=flat)](https://github.com/NicosNicolaou16/PitchKit/actions/workflows/unit-tests.yml)
 
 [![Linktree](https://img.shields.io/badge/linktree-1de9b6?style=for-the-badge&logo=linktree&logoColor=white)](https://linktr.ee/nicos_nicolaou)
 [![Static Badge](https://img.shields.io/badge/Site-blue?style=for-the-badge&label=Web)](https://nicosnicolaou16.github.io/)
