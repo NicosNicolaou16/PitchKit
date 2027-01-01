@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
                             resultFreq = result.freq.toDouble()
                         }
                         resultNote = when (result) {
-                            is TuningResult.Note -> result.name //"${result.name} ${result.freq} (${"%.0f".format(result.cents)}¢)"
+                            is TuningResult.Note -> result.nameWithOctave //"${result.name} ${result.freq} (${"%.0f".format(result.cents)}¢)"
                             is TuningResult.Chord -> result.name
                             TuningResult.Silence -> "-"
                         }
