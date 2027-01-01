@@ -179,19 +179,19 @@ the numeric data (frequency, cents) however you like:
 
 ```kotlin
 PitchKitListener { result ->
-    when (result) {
-        is TuningResult.Note -> {
-            // result.name  -> "E", "A#", ...
-            // result.freq  -> detected frequency in Hz
-            // result.cents -> deviation from perfect pitch (-50..+50)
-        }
-        is TuningResult.Chord -> {
-            // result.name  -> "Am", "Cmaj7", ...
-        }
-        TuningResult.Silence -> {
-            // no sound / below threshold
-        }
+  when (result) {
+    is TuningResult.Note -> {
+      result.name            // "E"
+      result.octave          // 2
+      result.nameWithOctave  // "E2" — tells the low E string from the high one (E4)
     }
+    is TuningResult.Chord -> {
+      // result.name  -> "Am", "Cmaj7", ...
+    }
+    TuningResult.Silence -> {
+      // no sound / below threshold
+    }
+  }
 }
 ```
 
