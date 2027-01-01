@@ -90,7 +90,13 @@ internal class TunerEngine(
                 // flat/sharp preference for the note name.
                 val f = yin.detect(buf)
                 NoteMapper.frequencyToNote(f, useFlats = profile.useFlats)?.let {
-                    TuningResult.Note(it.name, it.cents, it.frequency)
+                    TuningResult.Note(
+                        name = it.name,
+                        cents = it.cents,
+                        freq = it.frequency,
+                        octave = it.octave,                  // 2 for E2
+                        nameWithOctave = it.nameWithOctave,  // "E2"
+                    )
                 } ?: TuningResult.Silence
             } else {
                 // Polyphonic → chord template matching.
