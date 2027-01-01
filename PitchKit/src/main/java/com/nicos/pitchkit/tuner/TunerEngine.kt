@@ -102,6 +102,7 @@ internal class TunerEngine(
         .buffer(capacity = Channel.CONFLATED)  // keep only the latest frame under load
         .flowOn(Dispatchers.IO)                // all audio work off the main thread
 
+    /** Maps a YIN frequency to a Note (with octave), or Silence when no pitch was found. */
     @VisibleForTesting
     internal fun noteFor(freq: Float): TuningResult =
         NoteMapper.frequencyToNote(freq, useFlats = profile.useFlats)?.let {
