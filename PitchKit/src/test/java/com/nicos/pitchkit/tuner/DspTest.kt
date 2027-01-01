@@ -148,10 +148,10 @@ class DspTest {
         assertNull(det.detect(noSpectrum, DoubleArray(12)))
     }
 
-    // ---------- TunerEngine.smooth (needs commit 1) ----------
+    // ---------- TunerEngine.smooth ----------
 
-    private val a = TunerEngine.Result.Note("A", 0.0, 110f)
-    private val e = TunerEngine.Result.Note("E", 0.0, 82.4f)
+    private val a = TuningResult.Note("A", 0.0, 110f, octave = 2, nameWithOctave = "A2")
+    private val e = TuningResult.Note("E", 0.0, 82.4f, octave = 2, nameWithOctave = "E2")
 
     @Test
     fun smooth_oneFrame_isNotEnough() {                          // bug #2 regression
