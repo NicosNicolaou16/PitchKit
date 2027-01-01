@@ -131,7 +131,10 @@ class DspTest {
         val det = ChordDetector(sr, InstrumentProfile.Guitar)
         repeat(4) { det.detect(noSpectrum, chroma(0, 4, 7)) }   // C is showing
         det.onNewStrum()                                         // player strums Em
-        assertEquals("Em", det.detect(noSpectrum, chroma(4, 7, 11))?.name)   // first frame already Em
+        assertEquals(
+            "Em",
+            det.detect(noSpectrum, chroma(4, 7, 11))?.name
+        )   // first frame already Em
     }
 
     @Test
@@ -211,7 +214,8 @@ class DspTest {
 
     @Test
     fun engine_noteFor_useFlats() {
-        val n = TunerEngine(InstrumentProfile.Guitar.copy(useFlats = true)).noteFor(466.16f) as TuningResult.Note
+        val n =
+            TunerEngine(InstrumentProfile.Guitar.copy(useFlats = true)).noteFor(466.16f) as TuningResult.Note
         assertEquals("Bb4", n.nameWithOctave)
     }
 
