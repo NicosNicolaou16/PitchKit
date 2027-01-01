@@ -89,15 +89,7 @@ internal class TunerEngine(
                 // Monophonic → YIN for precise pitch + cents. Uses the profile's
                 // flat/sharp preference for the note name.
                 val f = yin.detect(buf)
-                NoteMapper.frequencyToNote(f, useFlats = profile.useFlats)?.let {
-                    TuningResult.Note(
-                        name = it.name,
-                        cents = it.cents,
-                        freq = it.frequency,
-                        octave = it.octave,                  // 2 for E2
-                        nameWithOctave = it.nameWithOctave,  // "E2"
-                    )
-                } ?: TuningResult.Silence
+                noteFor(yin.detect(buf))
             } else {
                 // Polyphonic → chord template matching.
                 chordDetector.detect(mags = mags, rawChroma = chroma)?.let { TuningResult.Chord(it.name) }
@@ -111,7 +103,20 @@ internal class TunerEngine(
         .buffer(capacity = Channel.CONFLATED)  // keep only the latest frame under load
         .flowOn(Dispatchers.IO)                // all audio work off the main thread
 
+    @VisibleForTesting
+    internal fun noteFor(freq: Float): TuningResult =
+        NoteMapper.frequencyToNote(freq, useFlats = profile.useFlats)?.let {
+            TuningResult.Note(
+                name = it.name,
+                cents = it.cents,
+                freq = it.frequency,
+                octave = it.octave,
+                nameWithOctave = it.nameWithOctave,
+            )
+        } ?: TuningResult.Silence
+
     fun stop() = capture.stop()
+
 
     /** Debounces output: only updates once one result dominates the recent window. */
     @VisibleForTesting
