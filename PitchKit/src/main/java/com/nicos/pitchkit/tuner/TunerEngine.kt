@@ -37,16 +37,9 @@ internal class TunerEngine(
     // Cutoff at half the instrument's floor: guitar ≈ 35 Hz, bass ≈ 17.5 Hz
     private val highPass = HighPassFilter(cutoffHz = profile.minFreq / 2, sampleRate = sampleRate)
 
-    // Exactly one of these per frame; the UI handles each with a `when`.
-    sealed class Result {
-        data class Note(val name: String, val cents: Double, val freq: Float) : Result()
-        data class Chord(val name: String) : Result()
-        object Silence : Result()
-    }
-
     // Debounce state to suppress one-frame flickers.
     private val history = ArrayDeque<String>()
-    private var lastStable: Result = Result.Silence
+    private var lastStable: TuningResult = TuningResult.Silence          // L49
     private val requiredAgreement = 2
 
     // Previous frame's loudness, used to detect a new strum (sudden energy jump)
@@ -58,13 +51,13 @@ internal class TunerEngine(
         const val ONSET_RATIO = 1.5
     }
 
-    fun start() = callbackFlow<Result> {
+    fun start() = callbackFlow<TuningResult> {
         // A new recording session must not inherit anything from the previous one:
         highPass.reset()              // filter memory (prevIn/prevOut) → avoids a click on the first buffer
         chordDetector.reset()         // chord hysteresis + chroma history
         history.clear()               // debounce window
         // otherwise the old note is shown until the first new majority
-        lastStable = Result.Silence
+        lastStable = TuningResult.Silence
         prevRms = 0.0                 // no previous frame yet in this session
 
         capture.start(scope = this, onError = { close(it) }) { raw ->
@@ -82,7 +75,7 @@ internal class TunerEngine(
 
             if (rms < rmsGate) {
                 chordDetector.reset()   // clear hysteresis so the next chord starts clean
-                trySend(Result.Silence)
+                trySend(TuningResult.Silence)
                 return@start
             }
 
@@ -97,12 +90,12 @@ internal class TunerEngine(
                 // flat/sharp preference for the note name.
                 val f = yin.detect(buf)
                 NoteMapper.frequencyToNote(f, useFlats = profile.useFlats)?.let {
-                    Result.Note(it.name, it.cents, it.frequency)
-                } ?: Result.Silence
+                    TuningResult.Note(it.name, it.cents, it.frequency)
+                } ?: TuningResult.Silence
             } else {
                 // Polyphonic → chord template matching.
-                chordDetector.detect(mags = mags, rawChroma = chroma)?.let { Result.Chord(it.name) }
-                    ?: Result.Silence
+                chordDetector.detect(mags = mags, rawChroma = chroma)?.let { TuningResult.Chord(it.name) }
+                    ?: TuningResult.Silence
             }
 
             trySend(smooth(result))
@@ -116,11 +109,11 @@ internal class TunerEngine(
 
     /** Debounces output: only updates once one result dominates the recent window. */
     @VisibleForTesting
-    internal fun smooth(r: Result): Result {
+    internal fun smooth(r: TuningResult): TuningResult {
         val key = when (r) {
-            is Result.Note -> r.name
-            is Result.Chord -> r.name
-            Result.Silence -> "~"
+            is TuningResult.Note -> r.name
+            is TuningResult.Chord -> r.name
+            TuningResult.Silence -> "~"
         }
         history.addLast(key)
         if (history.size > 4) history.removeFirst()
