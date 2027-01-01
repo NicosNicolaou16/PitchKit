@@ -39,7 +39,7 @@ internal class TunerEngine(
 
     // Debounce state to suppress one-frame flickers.
     private val history = ArrayDeque<String>()
-    private var lastStable: TuningResult = TuningResult.Silence          // L49
+    private var lastStable: TuningResult = TuningResult.Silence
     private val requiredAgreement = 2
 
     // Previous frame's loudness, used to detect a new strum (sudden energy jump)
