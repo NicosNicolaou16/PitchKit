@@ -18,6 +18,7 @@ internal object NoteMapper {
     data class NoteResult(
         val name: String,            // e.g. "E"
         val nameWithOctave: String,  // e.g. "E2"
+        val octave: Int,             // e.g. 2 (new)
         val cents: Double,           // how far off perfect tuning (-50..+50). 0 = in tune.
         val frequency: Float
     )
