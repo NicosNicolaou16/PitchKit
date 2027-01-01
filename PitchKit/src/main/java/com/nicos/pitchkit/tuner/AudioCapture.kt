@@ -93,8 +93,12 @@ internal class AudioCapture(
             } finally {
                 // Runs on the same thread that was reading, so release() can never
                 // run while read() is still blocked (a known native crash)
-                runCatching { recorder.stop() }   // stop() throws if recording never started
-                recorder.release()                // mandatory, or the mic stays locked
+                try {
+                    recorder.stop()
+                } catch (e: IllegalStateException) {
+                    // stop() throws if recording never started: nothing to stop, safe to ignore
+                }
+                recorder.release()      // mandatory, or the mic stays locked
             }
         }
     }
