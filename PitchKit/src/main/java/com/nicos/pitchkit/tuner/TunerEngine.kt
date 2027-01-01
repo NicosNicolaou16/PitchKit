@@ -86,8 +86,8 @@ internal class TunerEngine(
             val strongPitches = chroma.count { it > 0.50 }
 
             val result = if (strongPitches <= 1) {
-                // Monophonic → YIN for precise pitch + cents. Uses the profile's
-                // flat/sharp preference for the note name.
+                // Monophonic → YIN for precise pitch + cents. noteFor() applies the
+                // profile's flat/sharp preference and keeps the octave.
                 noteFor(yin.detect(buf))
             } else {
                 // Polyphonic → chord template matching.
