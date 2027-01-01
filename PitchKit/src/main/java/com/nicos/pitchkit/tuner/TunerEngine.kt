@@ -116,7 +116,6 @@ internal class TunerEngine(
 
     fun stop() = capture.stop()
 
-
     /** Debounces output: only updates once one result dominates the recent window. */
     @VisibleForTesting
     internal fun smooth(r: TuningResult): TuningResult {
