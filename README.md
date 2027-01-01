@@ -158,17 +158,17 @@ composition.
 ```kotlin
 @Composable
 fun TunerScreen() {
-    var resultNote by remember { mutableStateOf("-") }
- 
-    PitchKitListener { result ->
-        resultNote = when (result) {
-            is TuningResult.Note -> result.name
-            is TuningResult.Chord -> result.name
-            TuningResult.Silence -> "-"
-        }
+  var resultNote by remember { mutableStateOf("-") }
+
+  PitchKitListener { result ->
+    resultNote = when (result) {
+      is TuningResult.Note -> result.name
+      is TuningResult.Chord -> result.name
+      TuningResult.Silence -> "-"
     }
- 
-    Text(text = resultNote)
+  }
+
+  Text(text = resultNote)
 }
 ```
 
@@ -221,23 +221,23 @@ You can also supply your own profile for custom tunings:
 
 ```kotlin
 val dropD = InstrumentProfile(
-    name = "Drop D",
-    minFreq = 60.0,
-    maxFreq = 5000.0,
-    bassCeiling = 400.0,
-    harmonicPivot = 200.0,
-    openStrings = listOf(
-        InstrumentProfile.OpenString("D2", 73.42),
-        InstrumentProfile.OpenString("A2", 110.00),
-        InstrumentProfile.OpenString("D3", 146.83),
-        InstrumentProfile.OpenString("G3", 196.00),
-        InstrumentProfile.OpenString("B3", 246.94),
-        InstrumentProfile.OpenString("E4", 329.63),
-    ),
+  name = "Drop D",
+  minFreq = 60.0,
+  maxFreq = 5000.0,
+  bassCeiling = 400.0,
+  harmonicPivot = 200.0,
+  openStrings = listOf(
+    InstrumentProfile.OpenString("D2", 73.42),
+    InstrumentProfile.OpenString("A2", 110.00),
+    InstrumentProfile.OpenString("D3", 146.83),
+    InstrumentProfile.OpenString("G3", 196.00),
+    InstrumentProfile.OpenString("B3", 246.94),
+    InstrumentProfile.OpenString("E4", 329.63),
+  ),
 )
- 
+
 PitchKitListener(profile = dropD) { result ->
-    //...your code here
+  //...your code here
 }
 ```
 
@@ -248,19 +248,19 @@ Use `onError` to react when the microphone can't be used.
 
 ```kotlin
 PitchKitListener(
-    titleText = "Microphone needed",
-    rationaleText = "This app needs microphone access to detect notes and chords.",
-    permanentlyDeniedText = "Microphone access is blocked. Please enable it in Settings.",
-    allowText = "Allow",
-    openSettingsText = "Open Settings",
-    dismissText = "Not now",
-    onError = { e ->
-        // Mic busy (another app recording), permission revoked, or AudioRecord failed.
-        // The listener has already sent TuningResult.Silence before calling this.
-    },
-    onResult = { result ->
-        //...your code here
-    }
+  titleText = "Microphone needed",
+  rationaleText = "This app needs microphone access to detect notes and chords.",
+  permanentlyDeniedText = "Microphone access is blocked. Please enable it in Settings.",
+  allowText = "Allow",
+  openSettingsText = "Open Settings",
+  dismissText = "Not now",
+  onError = { e ->
+    // Mic busy (another app recording), permission revoked, or AudioRecord failed.
+    // The listener has already sent TuningResult.Silence before calling this.
+  },
+  onResult = { result ->
+    //...your code here
+  }
 )
 ```
 
@@ -269,33 +269,33 @@ PitchKitListener(
 ```kotlin
 @Composable
 fun PitchKitDemo() {
-    var resultNote by remember { mutableStateOf("-") }
-    var resultFreq by remember { mutableDoubleStateOf(0.0) }
- 
-    // ==========================================
-    // 1. Start the tuner
-    // ==========================================
-    PitchKitListener(profile = InstrumentProfile.Guitar) { result ->
-        when (result) {
-            is TuningResult.Note -> resultFreq = result.freq.toDouble()
-            else -> resultFreq = 0.0 // clear freq on chord/silence
-        }
-        resultNote = when (result) {
-            is TuningResult.Note -> result.name
-            is TuningResult.Chord -> result.name
-            TuningResult.Silence -> "-"
-        }
+  var resultNote by remember { mutableStateOf("-") }
+  var resultFreq by remember { mutableDoubleStateOf(0.0) }
+
+  // ==========================================
+  // 1. Start the tuner
+  // ==========================================
+  PitchKitListener(profile = InstrumentProfile.Guitar) { result ->
+    when (result) {
+      is TuningResult.Note -> resultFreq = result.freq.toDouble()
+      else -> resultFreq = 0.0 // clear freq on chord/silence
     }
- 
-    // ==========================================
-    // 2. Render your UI
-    // ==========================================
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = resultNote)
-        if (resultFreq > 0) {
-            Text(text = "${"%.1f".format(resultFreq)} Hz")
-        }
+    resultNote = when (result) {
+      is TuningResult.Note -> result.name
+      is TuningResult.Chord -> result.name
+      TuningResult.Silence -> "-"
     }
+  }
+
+  // ==========================================
+  // 2. Render your UI
+  // ==========================================
+  Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Text(text = resultNote)
+    if (resultFreq > 0) {
+      Text(text = "${"%.1f".format(resultFreq)} Hz")
+    }
+  }
 }
 ```
  
