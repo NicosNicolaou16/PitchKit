@@ -204,4 +204,23 @@ class DspTest {
         engine.smooth(e3)                                    // one-frame octave glitch
         assertEquals("E2", (engine.smooth(e) as TuningResult.Note).nameWithOctave)
     }
+
+    @Test
+    fun engine_noteFor_keepsOctave() {                     // D2 regression: octave must reach the app
+        val n = TunerEngine().noteFor(82.41f) as TuningResult.Note
+        assertEquals("E", n.name)
+        assertEquals(2, n.octave)
+        assertEquals("E2", n.nameWithOctave)
+    }
+
+    @Test
+    fun engine_noteFor_noPitch_isSilence() {
+        assertEquals(TuningResult.Silence, TunerEngine().noteFor(-1f))   // YIN found nothing
+    }
+
+    @Test
+    fun engine_noteFor_useFlats() {
+        val n = TunerEngine(InstrumentProfile.Guitar.copy(useFlats = true)).noteFor(466.16f) as TuningResult.Note
+        assertEquals("Bb4", n.nameWithOctave)
+    }
 }
