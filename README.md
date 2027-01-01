@@ -181,9 +181,11 @@ the numeric data (frequency, cents) however you like:
 PitchKitListener { result ->
   when (result) {
     is TuningResult.Note -> {
-      result.name            // "E"
-      result.octave          // 2
-      result.nameWithOctave  // "E2" — tells the low E string from the high one (E4)
+      // result.name           -> "E", "A#", ...
+      // result.octave         -> 2
+      // result.nameWithOctave -> "E2" (tells the low E string from the high one, E4)
+      // result.freq           -> detected frequency in Hz
+      // result.cents          -> deviation from perfect pitch (-50..+50)
     }
     is TuningResult.Chord -> {
       // result.name  -> "Am", "Cmaj7", ...
