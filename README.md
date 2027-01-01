@@ -96,9 +96,9 @@ implementation 'com.github.NicosNicolaou16:PitchKit:1.0.3'
 
 ```groovy
 allprojects {
-    repositories {
-        maven { url "https://jitpack.io" }
-    }
+  repositories {
+    maven { url "https://jitpack.io" }
+  }
 }
 ```
 
@@ -110,11 +110,11 @@ implementation("com.github.NicosNicolaou16:PitchKit:1.0.3")
 
 ```kotlin
 dependencyResolutionManagement {
+  //...
+  repositories {
     //...
-    repositories {
-        //...
-        maven { url = uri("https://jitpack.io") }
-    }
+    maven { url = uri("https://jitpack.io") }
+  }
 }
 ```
 
@@ -136,11 +136,11 @@ implementation(libs.pitch.kit)
 
 ```kotlin
 dependencyResolutionManagement {
+  //...
+  repositories {
     //...
-    repositories {
-        //...
-        maven { url = uri("https://jitpack.io") }
-    }
+    maven { url = uri("https://jitpack.io") }
+  }
 }
 ```
  
@@ -205,7 +205,7 @@ different `InstrumentProfile` to tune another instrument:
 ```kotlin
 // Built-in presets: InstrumentProfile.Guitar (default), .Ukulele, .Bass
 PitchKitListener(profile = InstrumentProfile.Ukulele) { result ->
-    //...your code here
+  //...your code here
 }
 ```
 
@@ -213,7 +213,7 @@ To show flats instead of sharps (`Bb` instead of `A#`), enable `useFlats`:
 
 ```kotlin
 PitchKitListener(profile = InstrumentProfile.Guitar.copy(useFlats = true)) { result ->
-    //...your code here
+  //...your code here
 }
 ```
 
