@@ -47,7 +47,7 @@ internal object NoteMapper {
         var name = names[noteIdx]
         if (useFlats) name = flatAliases[name] ?: name
 
-        return NoteResult(name, "$name$octave", cents, freq)
+        return NoteResult(name, "$name$octave", octave, cents, freq)
     }
 
     // Kotlin's stdlib has log2, but this makes the base-change explicit.
