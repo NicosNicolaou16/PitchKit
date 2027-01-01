@@ -156,7 +156,7 @@ class DspTest {
     @Test
     fun smooth_oneFrame_isNotEnough() {                          // bug #2 regression
         val engine = TunerEngine()                               // does NOT open the mic
-        assertEquals(TunerEngine.Result.Silence, engine.smooth(a))   // 1 of 4 → still Silence
+        assertEquals(TuningResult.Silence, engine.smooth(a))   // 1 of 4 → still Silence
         assertEquals(a, engine.smooth(a))                             // 2 of 4 → A
     }
 
