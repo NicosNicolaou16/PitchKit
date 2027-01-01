@@ -88,7 +88,6 @@ internal class TunerEngine(
             val result = if (strongPitches <= 1) {
                 // Monophonic → YIN for precise pitch + cents. Uses the profile's
                 // flat/sharp preference for the note name.
-                val f = yin.detect(buf)
                 noteFor(yin.detect(buf))
             } else {
                 // Polyphonic → chord template matching.
