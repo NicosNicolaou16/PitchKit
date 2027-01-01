@@ -164,8 +164,8 @@ class DspTest {
     fun smooth_needsTwoFramesToSwitch() {
         val engine = TunerEngine()
         engine.smooth(a); engine.smooth(a)
-        assertEquals("A", (engine.smooth(e) as TunerEngine.Result.Note).name)  // 1× E → keep A
-        assertEquals("E", (engine.smooth(e) as TunerEngine.Result.Note).name)  // 2× E → switch
+        assertEquals("A", (engine.smooth(e) as TuningResult.Note).name)  // 1× E → keep A
+        assertEquals("E", (engine.smooth(e) as TuningResult.Note).name)  // 2× E → switch
     }
 
     @Test
@@ -173,6 +173,35 @@ class DspTest {
         val engine = TunerEngine()
         engine.smooth(a); engine.smooth(a)
         engine.smooth(e)                                         // one-frame flicker
-        assertEquals("A", (engine.smooth(a) as TunerEngine.Result.Note).name)
+        assertEquals("A", (engine.smooth(a) as TuningResult.Note).name)
+    }
+
+    @Test
+    fun noteMapper_lowE_isE2() {
+        val n = NoteMapper.frequencyToNote(82.41f)!!
+        assertEquals("E", n.name)
+        assertEquals(2, n.octave)
+        assertEquals("E2", n.nameWithOctave)
+    }
+
+    @Test
+    fun noteMapper_highE_isE4() {                            // same name, different octave
+        val n = NoteMapper.frequencyToNote(329.63f)!!
+        assertEquals("E", n.name)
+        assertEquals(4, n.octave)
+    }
+
+    @Test
+    fun noteMapper_useFlats_keepsOctave() {
+        assertEquals("Bb4", NoteMapper.frequencyToNote(466.16f, useFlats = true)!!.nameWithOctave)
+    }
+
+    @Test
+    fun smooth_singleOctaveJump_isIgnored() {                // octave is part of the debounce key
+        val engine = TunerEngine()
+        val e3 = TuningResult.Note("E", 0.0, 164.8f, octave = 3, nameWithOctave = "E3")
+        engine.smooth(e); engine.smooth(e)                   // E2 is showing
+        engine.smooth(e3)                                    // one-frame octave glitch
+        assertEquals("E2", (engine.smooth(e) as TuningResult.Note).nameWithOctave)
     }
 }
