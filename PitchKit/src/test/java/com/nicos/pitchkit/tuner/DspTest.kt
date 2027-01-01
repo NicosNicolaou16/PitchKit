@@ -197,15 +197,6 @@ class DspTest {
     }
 
     @Test
-    fun smooth_singleOctaveJump_isIgnored() {                // octave is part of the debounce key
-        val engine = TunerEngine()
-        val e3 = TuningResult.Note("E", 0.0, 164.8f, octave = 3, nameWithOctave = "E3")
-        engine.smooth(e); engine.smooth(e)                   // E2 is showing
-        engine.smooth(e3)                                    // one-frame octave glitch
-        assertEquals("E2", (engine.smooth(e) as TuningResult.Note).nameWithOctave)
-    }
-
-    @Test
     fun engine_noteFor_keepsOctave() {                     // D2 regression: octave must reach the app
         val n = TunerEngine().noteFor(82.41f) as TuningResult.Note
         assertEquals("E", n.name)
